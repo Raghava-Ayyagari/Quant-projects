@@ -30,7 +30,7 @@ struct Mat * Matmul(struct Mat *A,struct Mat *B){
     std::vector<int> Cdata(C->m*C->n,0);
     C->data.assign(static_cast<size_t>(C->m) * static_cast<size_t>(C->n), 0);
     
-    #pragma omp parallel for schedule(static)
+    #pragma omp parallel for schedule(static) if(A->m > 64)
     for(int i=0;i<A->m;i++){
     RowProcess(A,B,C,i);
     }

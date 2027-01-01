@@ -1,49 +1,56 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.18)
 project(LinAlg VERSION 0.1.0 LANGUAGES CXX)
 
-# Enforce C++17 (change to 20 or 23 if desired) and disable non-standard compiler extensions
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Default to Release build if not specified so optimizations apply automatically
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build." FORCE)
 endif()
 
-# Export compile_commands.json (useful for IDEs, clangd, and static analysis)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Collect source files from src/
-file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
-
-# Create the executable target
-add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
-
-# Include headers from include/ (if you have public/shared headers)
-target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-# Link OpenMP
-find_package(OpenMP REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE OpenMP::OpenMP_CXX)
-
-# Enable helpful compiler warnings + aggressive Release optimizations
-if(MSVC)
-    target_compile_options(${PROJECT_NAME} PRIVATE
-        /W4 /O2 /arch:AVX2 /fp:fast
-    )
-else()
-    target_compile_options(${PROJECT_NAME} PRIVATE
-        -Wall -Wextra -Wpedantic
-        -O3 -march=native -ffast-math -funroll-loops
-    )
-endif()
-
-# Enable LTO/IPO across ALL build types (not just Release)
+# LTO/IPO for all build types (must be set before the targets are created)
 include(CheckIPOSupported)
 check_ipo_supported(RESULT ipo_supported)
 if(ipo_supported)
-    set_property(TARGET ${PROJECT_NAME} PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+endif()
+
+find_package(OpenMP REQUIRED)
+
+# Warnings and optimizations shared by every target
+add_library(build_flags INTERFACE)
+if(MSVC)
+    target_compile_options(build_flags INTERFACE /W4 /O2 /arch:AVX2 /fp:fast)
+else()
+    target_compile_options(build_flags INTERFACE
+        -Wall -Wextra -Wpedantic
+        -O3 -march=native -ffast-math -funroll-loops)
+endif()
+
+# Library: everything in src/ except the file containing main()
+set(APP_MAIN "${CMAKE_CURRENT_SOURCE_DIR}/src/test.cpp")
+file(GLOB_RECURSE LIB_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+list(REMOVE_ITEM LIB_SOURCES "${APP_MAIN}")
+
+add_library(linalg_core STATIC ${LIB_SOURCES})
+target_include_directories(linalg_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(linalg_core PUBLIC OpenMP::OpenMP_CXX PRIVATE build_flags)
+
+# Your existing program
+add_executable(${PROJECT_NAME} "${APP_MAIN}")
+target_link_libraries(${PROJECT_NAME} PRIVATE linalg_core build_flags)
+
+# Benchmark against NumPy
+option(BUILD_BENCHMARKS "Build the Google Benchmark target" ON)
+if(BUILD_BENCHMARKS)
+    find_package(benchmark REQUIRED)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+    find_package(pybind11 CONFIG REQUIRED)
+
+    add_executable(bench bench/bench.cpp)
+    target_link_libraries(bench PRIVATE
+        linalg_core build_flags benchmark::benchmark pybind11::embed)
 endif()
