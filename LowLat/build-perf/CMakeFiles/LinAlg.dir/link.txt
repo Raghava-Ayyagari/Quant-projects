@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -g -fno-omit-frame-pointer -flto=auto -fno-fat-lto-objects -Wl,--dependency-file=CMakeFiles/LinAlg.dir/link.d CMakeFiles/LinAlg.dir/src/matrix.cpp.o CMakeFiles/LinAlg.dir/src/test.cpp.o -o LinAlg  /usr/lib/gcc/x86_64-redhat-linux/15/libgomp.so /usr/lib64/libpthread.a
