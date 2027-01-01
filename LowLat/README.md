@@ -17,7 +17,7 @@ Version2:
 - Version2 only uses multithreading for large enough matrices.It also uses vectorisation where instead of individual elements of A it takes 4 at a time uses SIMD instructions,it required modifying the code and using const int and restricted pointers.
 
 Version3:
-Version3 I modified to have 64bit float matrices to have a fairer comparision, and also unrolled i loop to have cache blocking improving further performance.
+Version3 I modified to have 64bit float matrices to have a fairer comparision, and also unrolled i loop to have cache blocking on small level improving further performance.
 
 
 ## Device specs
@@ -36,14 +36,15 @@ Median time per multiply for square matrices (values are approximate, read from 
 
 | n | This kernel | NumPy float64 |
 |---|---|---|
-| 64 | 5.4 µs | 19 µs | 
-| 128 | 26 µs | 117 µs |
-| 256 | 190 µs | 820 µs | 
-| 512 | 2.5 ms | 6.5 ms | 
+| 64 | 8.94 µs| 19.7 µs | 
+| 128 | 45.03 µs | 115.35 µs |
+| 256 | 316.4 µs | 802.00 µs | 
+| 512 | 4.12 ms | 6.5 ms | 
+|1024 |29.2 ms| 46.11ms|
+|2048|    260 ms   |    369.79 ms      |
 
 ![Benchmark results](src/benchmark.png)
 
-An earlier version took about 3.4 ms at n = 256 and 27 ms at n = 512, so the current one is roughly 10x faster at those sizes.
 
 
 ## Techniques Used
