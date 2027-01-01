@@ -40,13 +40,12 @@ static void BM_NumPy(benchmark::State &state, const char *dtype) {
 }
 
 static void Args(benchmark::internal::Benchmark *b) {
-    for (int n : {8, 16, 32, 64, 100, 128, 256, 512}) b->Arg(n);
+    for (int n : {8, 16, 32, 64, 100, 128, 256, 512,1024,2048}) b->Arg(n);
     b->UseRealTime()->Unit(benchmark::kMicrosecond)
      ->Repetitions(10)->ReportAggregatesOnly(true);
 }
 
 BENCHMARK(BM_Mine)->Apply(Args);
-BENCHMARK_CAPTURE(BM_NumPy, int32, "int32")->Apply(Args);
 BENCHMARK_CAPTURE(BM_NumPy, float64, "float64")->Apply(Args);
 
 int main(int argc, char **argv) {
