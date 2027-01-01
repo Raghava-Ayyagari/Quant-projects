@@ -9,11 +9,11 @@ namespace LinAlg{
 struct Mat{
     int m;
     int n;
-    std::vector<int> data;
+    std::vector<double> data;
 };
 
 void RowProcess(struct Mat *A,struct Mat *B,struct Mat *C,int i);
 struct Mat * Matmul(struct Mat *A,struct Mat *B);
-struct Mat *Vals(int n,int m,int val);
+struct Mat *Vals(int n,int m,double val);
 }
 #endif
