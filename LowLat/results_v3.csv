@@ -1,0 +1,108 @@
+2027-01-02T00:45:23+05:30
+Running ./build/bench
+Run on (16 X 3100 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x8)
+  L1 Instruction 32 KiB (x8)
+  L2 Unified 512 KiB (x8)
+  L3 Unified 16384 KiB (x1)
+Load Average: 7.54, 7.46, 7.20
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+name,iterations,real_time,cpu_time,time_unit,bytes_per_second,items_per_second,label,error_occurred,error_message,"ops/s"
+"BM_Mine/8/repeats:10/real_time_mean",10,1.13924,1.12959,us,,,,,,9.09711e+08
+"BM_Mine/8/repeats:10/real_time_median",10,1.18074,1.17095,us,,,,,,8.67342e+08
+"BM_Mine/8/repeats:10/real_time_stddev",10,0.121944,0.119844,us,,,,,,1.1303e+08
+"BM_Mine/8/repeats:10/real_time_cv",10,0.10704,0.106095,,,,,,,0.124248
+"BM_Mine/16/repeats:10/real_time_mean",10,1.4227,1.41353,us,,,,,,5.76078e+09
+"BM_Mine/16/repeats:10/real_time_median",10,1.43694,1.42778,us,,,,,,5.70102e+09
+"BM_Mine/16/repeats:10/real_time_stddev",10,0.0320708,0.0318582,us,,,,,,1.32907e+08
+"BM_Mine/16/repeats:10/real_time_cv",10,0.0225423,0.0225381,,,,,,,0.023071
+"BM_Mine/32/repeats:10/real_time_mean",10,4.81752,4.77606,us,,,,,,1.36137e+10
+"BM_Mine/32/repeats:10/real_time_median",10,4.84528,4.80372,us,,,,,,1.35259e+10
+"BM_Mine/32/repeats:10/real_time_stddev",10,0.135217,0.12976,us,,,,,,3.97201e+08
+"BM_Mine/32/repeats:10/real_time_cv",10,0.0280677,0.0271688,,,,,,,0.0291766
+"BM_Mine/64/repeats:10/real_time_mean",10,7.82577,7.70885,us,,,,,,6.71811e+10
+"BM_Mine/64/repeats:10/real_time_median",10,7.76146,7.69318,us,,,,,,6.75588e+10
+"BM_Mine/64/repeats:10/real_time_stddev",10,0.44873,0.36712,us,,,,,,3.61235e+09
+"BM_Mine/64/repeats:10/real_time_cv",10,0.0573401,0.0476231,,,,,,,0.0537703
+"BM_Mine/100/repeats:10/real_time_mean",10,25.1537,23.8664,us,,,,,,8.10311e+10
+"BM_Mine/100/repeats:10/real_time_median",10,24.8127,23.7482,us,,,,,,8.06044e+10
+"BM_Mine/100/repeats:10/real_time_stddev",10,3.8238,2.66985,us,,,,,,1.12167e+10
+"BM_Mine/100/repeats:10/real_time_cv",10,0.152017,0.111867,,,,,,,0.138425
+"BM_Mine/128/repeats:10/real_time_mean",10,60.2095,53.6923,us,,,,,,7.50132e+10
+"BM_Mine/128/repeats:10/real_time_median",10,52.5687,49.0379,us,,,,,,7.98278e+10
+"BM_Mine/128/repeats:10/real_time_stddev",10,18.2319,11.9431,us,,,,,,2.01725e+10
+"BM_Mine/128/repeats:10/real_time_cv",10,0.302808,0.222436,,,,,,,0.268919
+"BM_Mine/256/repeats:10/real_time_mean",10,495.898,415.018,us,,,,,,7.43535e+10
+"BM_Mine/256/repeats:10/real_time_median",10,435.605,389.704,us,,,,,,7.71367e+10
+"BM_Mine/256/repeats:10/real_time_stddev",10,189.003,90.7961,us,,,,,,2.06843e+10
+"BM_Mine/256/repeats:10/real_time_cv",10,0.381133,0.218776,,,,,,,0.278189
+"BM_Mine/512/repeats:10/real_time_mean",10,5894.24,4962.41,us,,,,,,4.64344e+10
+"BM_Mine/512/repeats:10/real_time_median",10,6084.49,4863.14,us,,,,,,4.41193e+10
+"BM_Mine/512/repeats:10/real_time_stddev",10,857.503,563.004,us,,,,,,6.8664e+09
+"BM_Mine/512/repeats:10/real_time_cv",10,0.145482,0.113454,,,,,,,0.147873
+"BM_NumPy/int32/8/repeats:10/real_time_mean",10,2.10795,2.09284,us,,,,,,4.85994e+08
+"BM_NumPy/int32/8/repeats:10/real_time_median",10,2.08833,2.07368,us,,,,,,4.90345e+08
+"BM_NumPy/int32/8/repeats:10/real_time_stddev",10,0.0473501,0.0469045,us,,,,,,1.05557e+07
+"BM_NumPy/int32/8/repeats:10/real_time_cv",10,0.0224627,0.0224118,,,,,,,0.0217198
+"BM_NumPy/int32/16/repeats:10/real_time_mean",10,4.94885,4.91403,us,,,,,,1.65537e+09
+"BM_NumPy/int32/16/repeats:10/real_time_median",10,4.94211,4.90706,us,,,,,,1.65759e+09
+"BM_NumPy/int32/16/repeats:10/real_time_stddev",10,0.0247952,0.0247897,us,,,,,,8.27888e+06
+"BM_NumPy/int32/16/repeats:10/real_time_cv",10,0.00501029,0.00504469,,,,,,,0.00500122
+"BM_NumPy/int32/32/repeats:10/real_time_mean",10,28.5496,28.3346,us,,,,,,2.29576e+09
+"BM_NumPy/int32/32/repeats:10/real_time_median",10,28.4727,28.2624,us,,,,,,2.30173e+09
+"BM_NumPy/int32/32/repeats:10/real_time_stddev",10,0.310668,0.308272,us,,,,,,2.46604e+07
+"BM_NumPy/int32/32/repeats:10/real_time_cv",10,0.0108817,0.0108797,,,,,,,0.0107417
+"BM_NumPy/int32/64/repeats:10/real_time_mean",10,215.259,213.716,us,,,,,,2.43565e+09
+"BM_NumPy/int32/64/repeats:10/real_time_median",10,215.213,213.73,us,,,,,,2.43614e+09
+"BM_NumPy/int32/64/repeats:10/real_time_stddev",10,0.881472,0.864967,us,,,,,,9.95789e+06
+"BM_NumPy/int32/64/repeats:10/real_time_cv",10,0.00409494,0.00404727,,,,,,,0.00408838
+"BM_NumPy/int32/100/repeats:10/real_time_mean",10,824.03,816.484,us,,,,,,2.42717e+09
+"BM_NumPy/int32/100/repeats:10/real_time_median",10,822.991,816.383,us,,,,,,2.43016e+09
+"BM_NumPy/int32/100/repeats:10/real_time_stddev",10,4.90501,1.9399,us,,,,,,1.4316e+07
+"BM_NumPy/int32/100/repeats:10/real_time_cv",10,0.00595247,0.00237592,,,,,,,0.00589821
+"BM_NumPy/int32/128/repeats:10/real_time_mean",10,3210.37,3182.71,us,,,,,,1.30652e+09
+"BM_NumPy/int32/128/repeats:10/real_time_median",10,3206.38,3183.48,us,,,,,,1.30811e+09
+"BM_NumPy/int32/128/repeats:10/real_time_stddev",10,16.2424,7.13207,us,,,,,,6.57951e+06
+"BM_NumPy/int32/128/repeats:10/real_time_cv",10,0.00505936,0.00224088,,,,,,,0.00503591
+"BM_NumPy/int32/256/repeats:10/real_time_mean",10,25788.6,25555.7,us,,,,,,1.30122e+09
+"BM_NumPy/int32/256/repeats:10/real_time_median",10,25757.7,25558.7,us,,,,,,1.3027e+09
+"BM_NumPy/int32/256/repeats:10/real_time_stddev",10,215.331,198.339,us,,,,,,1.0806e+07
+"BM_NumPy/int32/256/repeats:10/real_time_cv",10,0.00834987,0.00776105,,,,,,,0.00830454
+"BM_NumPy/int32/512/repeats:10/real_time_mean",10,327798,323566,us,,,,,,8.19102e+08
+"BM_NumPy/int32/512/repeats:10/real_time_median",10,327728,321774,us,,,,,,8.1908e+08
+"BM_NumPy/int32/512/repeats:10/real_time_stddev",10,5413.4,5135.85,us,,,,,,1.32778e+07
+"BM_NumPy/int32/512/repeats:10/real_time_cv",10,0.0165144,0.0158726,,,,,,,0.0162102
+"BM_NumPy/float64/8/repeats:10/real_time_mean",10,2.13057,2.10357,us,,,,,,4.80874e+08
+"BM_NumPy/float64/8/repeats:10/real_time_median",10,2.12694,2.10514,us,,,,,,4.8145e+08
+"BM_NumPy/float64/8/repeats:10/real_time_stddev",10,0.051613,0.0461497,us,,,,,,1.15826e+07
+"BM_NumPy/float64/8/repeats:10/real_time_cv",10,0.024225,0.0219388,,,,,,,0.0240865
+"BM_NumPy/float64/16/repeats:10/real_time_mean",10,2.47498,2.45197,us,,,,,,3.32155e+09
+"BM_NumPy/float64/16/repeats:10/real_time_median",10,2.42797,2.4114,us,,,,,,3.37406e+09
+"BM_NumPy/float64/16/repeats:10/real_time_stddev",10,0.158841,0.147517,us,,,,,,2.01795e+08
+"BM_NumPy/float64/16/repeats:10/real_time_cv",10,0.0641787,0.0601628,,,,,,,0.0607531
+"BM_NumPy/float64/32/repeats:10/real_time_mean",10,5.25967,5.20661,us,,,,,,1.24784e+10
+"BM_NumPy/float64/32/repeats:10/real_time_median",10,5.17856,5.14115,us,,,,,,1.26569e+10
+"BM_NumPy/float64/32/repeats:10/real_time_stddev",10,0.213544,0.205891,us,,,,,,5.00539e+08
+"BM_NumPy/float64/32/repeats:10/real_time_cv",10,0.0406003,0.0395442,,,,,,,0.0401125
+"BM_NumPy/float64/64/repeats:10/real_time_mean",10,20.1952,20.0467,us,,,,,,2.59652e+10
+"BM_NumPy/float64/64/repeats:10/real_time_median",10,20.154,20.0068,us,,,,,,2.60141e+10
+"BM_NumPy/float64/64/repeats:10/real_time_stddev",10,0.27365,0.27027,us,,,,,,3.43316e+08
+"BM_NumPy/float64/64/repeats:10/real_time_cv",10,0.0135502,0.013482,,,,,,,0.0132222
+"BM_NumPy/float64/100/repeats:10/real_time_mean",10,77.0706,64.7093,us,,,,,,2.59647e+10
+"BM_NumPy/float64/100/repeats:10/real_time_median",10,76.593,64.6739,us,,,,,,2.61122e+10
+"BM_NumPy/float64/100/repeats:10/real_time_stddev",10,1.93765,0.0842871,us,,,,,,6.38195e+08
+"BM_NumPy/float64/100/repeats:10/real_time_cv",10,0.0251412,0.00130255,,,,,,,0.0245794
+"BM_NumPy/float64/128/repeats:10/real_time_mean",10,141.251,121.236,us,,,,,,2.97221e+10
+"BM_NumPy/float64/128/repeats:10/real_time_median",10,139.983,116.433,us,,,,,,2.99643e+10
+"BM_NumPy/float64/128/repeats:10/real_time_stddev",10,4.64812,10.1544,us,,,,,,9.49677e+08
+"BM_NumPy/float64/128/repeats:10/real_time_cv",10,0.0329068,0.0837575,,,,,,,0.0319519
+"BM_NumPy/float64/256/repeats:10/real_time_mean",10,1020.52,888.841,us,,,,,,3.28919e+10
+"BM_NumPy/float64/256/repeats:10/real_time_median",10,1022.49,854.993,us,,,,,,3.28164e+10
+"BM_NumPy/float64/256/repeats:10/real_time_stddev",10,20.7855,77.0442,us,,,,,,6.67615e+08
+"BM_NumPy/float64/256/repeats:10/real_time_cv",10,0.0203676,0.0866794,,,,,,,0.0202972
+"BM_NumPy/float64/512/repeats:10/real_time_mean",10,8010.36,7464.45,us,,,,,,3.35457e+10
+"BM_NumPy/float64/512/repeats:10/real_time_median",10,7999.92,7599.71,us,,,,,,3.35548e+10
+"BM_NumPy/float64/512/repeats:10/real_time_stddev",10,272.632,611.195,us,,,,,,1.13172e+09
+"BM_NumPy/float64/512/repeats:10/real_time_cv",10,0.0340349,0.0818808,,,,,,,0.0337366
