@@ -327,5 +327,5 @@ Further analysis can be done as to why the time series follows such a distributi
 ---
 ## Conclusion
 This was a beginer project where I had great fun devising  a strategy mathematically , implementing it and devising modifications to strategy based on intial testing ,avoiding any form of look ahead bias or data leakage.
-The starting versions of code were written from scratch , and vectorised versions which followed the same strategy but greatly optimised time complexity were vibecoded .
+The starting versions of code were written from scratch , and vectorised versions which followed the same strategy but greatly optimised  .
 Overall I had great fun developing it and learned some new things.I hope to develop much more in the world of quantative trading applying more complex strategies (using more features ,multiple assets etc).
